@@ -346,6 +346,7 @@ typedef struct
 	qboolean						 screen_effects_sops;
 	qboolean						 ssao_broken;
 	qboolean						 shader_float16;
+	qboolean						 moltenvk;
 
 	// Instance extensions
 	qboolean get_surface_capabilities_2;

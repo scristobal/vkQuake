@@ -115,7 +115,7 @@ bintoc = executable('bintoc', ['Shaders/bintoc.c'], native: true)
 mkpak = executable('mkpak', ['Misc/vq_pak/mkpak.c'], native: true)
 
 if (host_machine.system() == 'darwin') or get_option('buildtype').startswith('debug')
-    spirv_opt_args = [] # MoltenVK spirv-cross has a bug that breaks optimized shaders
+    spirv_opt_args = [] # MoltenVK spirv-cross has a bug that breaks optimized shaders. Also applies to Vulkan loader builds, which can run on MoltenVK
 else
     if not has_canonicalize_ids_spirv_opt
         error('spirv-opt does not support --canonicalize-ids, a newer Vulkan SDK is required')
@@ -382,8 +382,8 @@ else
 endif
 
 if host_machine.system() == 'darwin'
-    # MoltenVK is linked directly by default. -Duse_vulkan_loader=enabled links the
-    # Vulkan loader instead, so the driver can be chosen with VK_DRIVER_FILES.
+    # The Vulkan loader is preferred, so the driver can be chosen with VK_DRIVER_FILES.
+    # -Duse_vulkan_loader=disabled links MoltenVK directly instead.
     vulkan_dep = dependency('vulkan', version: '>=1.4.341', required : get_option('use_vulkan_loader'))
 else
     vulkan_dep = dependency('vulkan', version: '>=1.4.341')
